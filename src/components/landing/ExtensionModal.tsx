@@ -87,7 +87,7 @@ export function ExtensionModal({ open, onOpenChange }: ExtensionModalProps) {
 
           {/* CTA Button */}
           <a
-            href="https://github.com/user/riskscan-guardian-extension/releases"
+            href="https://github.com/rk4367/risks-scan-guardian"
             target="_blank"
             rel="noopener noreferrer"
             className="block"
