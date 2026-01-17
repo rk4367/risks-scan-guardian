@@ -1,0 +1,458 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #f1f5f9;
+  width: 360px;
+  min-height: 400px;
+}
+
+.container {
+  padding: 16px;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.shield-icon {
+  width: 24px;
+  height: 24px;
+  color: #3b82f6;
+}
+
+/* Site Info */
+.site-info {
+  background: rgba(255,255,255,0.05);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 16px;
+}
+
+.site-url {
+  font-size: 13px;
+  color: #94a3b8;
+  word-break: break-all;
+  text-align: center;
+}
+
+/* States */
+.state {
+  text-align: center;
+}
+
+.state.hidden {
+  display: none;
+}
+
+.description {
+  color: #94a3b8;
+  font-size: 14px;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+/* Scan Button */
+.scan-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+}
+
+.scan-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+}
+
+.scan-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Scanning Animation */
+.scanning-animation {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 20px;
+}
+
+.scanner-ring {
+  position: absolute;
+  inset: 0;
+  border: 3px solid transparent;
+  border-top-color: #3b82f6;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.scanner-icon {
+  position: absolute;
+  inset: 20px;
+  color: #3b82f6;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.scanning-text .stage {
+  color: #f1f5f9;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.progress-bar {
+  height: 4px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+  width: 0%;
+  transition: width 0.3s;
+}
+
+/* Fraud Alert */
+.fraud-alert {
+  background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 100%);
+  border: 1px solid #dc2626;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.fraud-alert.hidden {
+  display: none;
+}
+
+.fraud-icon {
+  font-size: 24px;
+}
+
+.fraud-text {
+  text-align: left;
+}
+
+.fraud-text strong {
+  display: block;
+  color: #fecaca;
+  font-size: 14px;
+}
+
+.fraud-text span {
+  color: #fca5a5;
+  font-size: 12px;
+}
+
+/* Score Display */
+.score-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.score-circle {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin-bottom: 8px;
+}
+
+.score-circle svg {
+  transform: rotate(-90deg);
+  width: 100%;
+  height: 100%;
+}
+
+.score-bg {
+  fill: none;
+  stroke: rgba(255,255,255,0.1);
+  stroke-width: 8;
+}
+
+.score-progress {
+  fill: none;
+  stroke: #22c55e;
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 283;
+  stroke-dashoffset: 283;
+  transition: stroke-dashoffset 1s ease-out, stroke 0.3s;
+}
+
+.score-value {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.score-number {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.score-label {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-top: 4px;
+}
+
+.status-badge {
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.status-badge.safe {
+  background: rgba(34, 197, 94, 0.2);
+  color: #22c55e;
+}
+
+.status-badge.moderate {
+  background: rgba(234, 179, 8, 0.2);
+  color: #eab308;
+}
+
+.status-badge.severe {
+  background: rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+}
+
+/* Quick Stats */
+.quick-stats {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.stat {
+  flex: 1;
+  background: rgba(255,255,255,0.05);
+  border-radius: 8px;
+  padding: 10px 8px;
+  text-align: center;
+}
+
+.stat-count {
+  display: block;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.stat-label {
+  font-size: 10px;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+#statCritical .stat-count { color: #ef4444; }
+#statWarnings .stat-count { color: #eab308; }
+#statPassed .stat-count { color: #22c55e; }
+
+/* Indicators */
+.indicators {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.indicator {
+  background: rgba(255,255,255,0.05);
+  border-radius: 8px;
+  padding: 10px 6px;
+  text-align: center;
+  font-size: 10px;
+}
+
+.indicator-icon {
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+
+.indicator.pass { border: 1px solid rgba(34, 197, 94, 0.3); }
+.indicator.fail { border: 1px solid rgba(239, 68, 68, 0.3); }
+.indicator.warn { border: 1px solid rgba(234, 179, 8, 0.3); }
+
+/* Fraud Indicators */
+.fraud-indicators {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 16px;
+  text-align: left;
+}
+
+.fraud-indicators.hidden {
+  display: none;
+}
+
+.fraud-indicators h4 {
+  color: #fca5a5;
+  font-size: 12px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.fraud-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fraud-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #fecaca;
+}
+
+.fraud-severity {
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.fraud-severity.critical { background: #dc2626; color: white; }
+.fraud-severity.high { background: #ea580c; color: white; }
+.fraud-severity.medium { background: #ca8a04; color: white; }
+.fraud-severity.low { background: #16a34a; color: white; }
+
+/* Summary */
+.summary {
+  background: rgba(255,255,255,0.05);
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 12px;
+  color: #94a3b8;
+  line-height: 1.5;
+  text-align: left;
+  margin-bottom: 16px;
+  max-height: 80px;
+  overflow-y: auto;
+}
+
+/* Actions */
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.action-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: none;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.action-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.action-btn.secondary {
+  background: rgba(255,255,255,0.1);
+  color: #f1f5f9;
+}
+
+.action-btn.secondary:hover {
+  background: rgba(255,255,255,0.15);
+}
+
+.action-btn.primary {
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+  color: white;
+}
+
+.action-btn.primary:hover {
+  opacity: 0.9;
+}
+
+/* Error State */
+.error-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+}
+
+.error-message {
+  color: #fca5a5;
+  font-size: 13px;
+  margin-bottom: 16px;
+  line-height: 1.6;
+  text-align: left;
+  white-space: pre-line;
+  padding: 0 8px;
+}
+
+/* Footer */
+.footer {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  text-align: center;
+}
+
+.footer a {
+  color: #94a3b8;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.footer a:hover {
+  color: #3b82f6;
+}

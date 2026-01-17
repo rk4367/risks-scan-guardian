@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RiskScan Guardian</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <svg class="shield-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <span>RiskScan Guardian</span>
+      </div>
+    </header>
+
+    <!-- Current Site Info -->
+    <div class="site-info" id="siteInfo">
+      <div class="site-url" id="currentUrl">Loading...</div>
+    </div>
+
+    <!-- Idle State -->
+    <div class="state" id="idleState">
+      <p class="description">Analyze this website for privacy compliance and potential fraud risks.</p>
+      <button class="scan-btn" id="scanBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/>
+          <path d="m21 21-4.35-4.35"/>
+        </svg>
+        Scan This Website
+      </button>
+    </div>
+
+    <!-- Scanning State -->
+    <div class="state hidden" id="scanningState">
+      <div class="scanning-animation">
+        <div class="scanner-ring"></div>
+        <svg class="scanner-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </div>
+      <div class="scanning-text">
+        <p class="stage" id="scanStage">Connecting to website...</p>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results State -->
+    <div class="state hidden" id="resultsState">
+      <!-- Fraud Alert -->
+      <div class="fraud-alert hidden" id="fraudAlert">
+        <div class="fraud-icon">⚠️</div>
+        <div class="fraud-text">
+          <strong>Potential Scam Detected</strong>
+          <span id="scamType"></span>
+        </div>
+      </div>
+
+      <!-- Score Display -->
+      <div class="score-container">
+        <div class="score-circle" id="scoreCircle">
+          <svg viewBox="0 0 100 100">
+            <circle class="score-bg" cx="50" cy="50" r="45"/>
+            <circle class="score-progress" id="scoreProgress" cx="50" cy="50" r="45"/>
+          </svg>
+          <div class="score-value">
+            <span class="score-number" id="scoreNumber">0</span>
+            <span class="score-label">Trust Score</span>
+          </div>
+        </div>
+        <div class="status-badge" id="statusBadge">Loading</div>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="quick-stats">
+        <div class="stat" id="statCritical">
+          <span class="stat-count">0</span>
+          <span class="stat-label">Critical</span>
+        </div>
+        <div class="stat" id="statWarnings">
+          <span class="stat-count">0</span>
+          <span class="stat-label">Warnings</span>
+        </div>
+        <div class="stat" id="statPassed">
+          <span class="stat-count">0</span>
+          <span class="stat-label">Passed</span>
+        </div>
+      </div>
+
+      <!-- Indicators -->
+      <div class="indicators" id="indicators">
+        <!-- Will be populated dynamically -->
+      </div>
+
+      <!-- Fraud Indicators (if any) -->
+      <div class="fraud-indicators hidden" id="fraudIndicators">
+        <h4>Risk Indicators</h4>
+        <div class="fraud-list" id="fraudList"></div>
+      </div>
+
+      <!-- Summary -->
+      <div class="summary" id="summary"></div>
+
+      <!-- Actions -->
+      <div class="actions">
+        <button class="action-btn secondary" id="rescanBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+          </svg>
+          Rescan
+        </button>
+        <button class="action-btn primary" id="viewFullBtn">
+          View Full Report
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+            <polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Error State -->
+    <div class="state hidden" id="errorState">
+      <div class="error-icon">❌</div>
+      <p class="error-message" id="errorMessage">An error occurred</p>
+      <button class="scan-btn" id="retryBtn">Try Again</button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <a href="#" id="dashboardLink" target="_blank">Open Dashboard</a>
+    </footer>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

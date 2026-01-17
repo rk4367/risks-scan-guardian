@@ -1,0 +1,401 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Core Brand Colors */
+    --primary: 220 100% 61%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 220 100% 70%;
+    
+    /* Secondary Purple */
+    --secondary: 261 100% 61%;
+    --secondary-foreground: 0 0% 100%;
+    --secondary-glow: 261 100% 70%;
+    
+    /* Backgrounds */
+    --background: 225 29% 97%;
+    --foreground: 0 0% 10%;
+    
+    /* Cards & Surfaces */
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 10%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+    
+    /* Muted & Accent */
+    --muted: 220 20% 94%;
+    --muted-foreground: 220 10% 45%;
+    
+    --accent: 225 25% 95%;
+    --accent-foreground: 220 50% 30%;
+    
+    /* Risk Status Colors */
+    --risk-safe: 145 70% 45%;
+    --risk-safe-foreground: 0 0% 100%;
+    --risk-moderate: 45 95% 50%;
+    --risk-moderate-foreground: 0 0% 10%;
+    --risk-severe: 0 75% 55%;
+    --risk-severe-foreground: 0 0% 100%;
+    
+    /* UI Elements */
+    --border: 220 20% 88%;
+    --input: 220 20% 92%;
+    --ring: 220 100% 61%;
+    
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --radius: 0.75rem;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(220 100% 61%), hsl(261 100% 61%));
+    --gradient-hero: linear-gradient(135deg, hsl(220 100% 61% / 0.1), hsl(261 100% 61% / 0.1));
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%), hsl(220 30% 98%));
+    --gradient-glow: radial-gradient(ellipse at center, hsl(220 100% 61% / 0.15), transparent 70%);
+    
+    /* Shadows */
+    --shadow-sm: 0 2px 8px -2px hsl(220 50% 20% / 0.08);
+    --shadow-md: 0 8px 24px -8px hsl(220 50% 20% / 0.12);
+    --shadow-lg: 0 16px 48px -16px hsl(220 50% 20% / 0.16);
+    --shadow-glow: 0 0 40px hsl(220 100% 61% / 0.25);
+    --shadow-glow-purple: 0 0 40px hsl(261 100% 61% / 0.25);
+    
+    /* Sidebar */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 220 10% 30%;
+    --sidebar-primary: 220 100% 61%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 20% 96%;
+    --sidebar-accent-foreground: 220 50% 30%;
+    --sidebar-border: 220 20% 90%;
+    --sidebar-ring: 220 100% 61%;
+  }
+
+  .dark {
+    --background: 222 40% 8%;
+    --foreground: 210 40% 98%;
+    
+    --card: 222 35% 12%;
+    --card-foreground: 210 40% 98%;
+    
+    --popover: 222 35% 12%;
+    --popover-foreground: 210 40% 98%;
+    
+    --muted: 220 30% 18%;
+    --muted-foreground: 220 15% 60%;
+    
+    --accent: 220 30% 20%;
+    --accent-foreground: 210 40% 95%;
+    
+    --border: 220 30% 20%;
+    --input: 220 30% 18%;
+    --ring: 220 100% 65%;
+    
+    --gradient-hero: linear-gradient(135deg, hsl(220 100% 61% / 0.08), hsl(261 100% 61% / 0.08));
+    --gradient-card: linear-gradient(180deg, hsl(222 35% 14%), hsl(222 35% 10%));
+    
+    --sidebar-background: 222 35% 10%;
+    --sidebar-foreground: 210 30% 80%;
+    --sidebar-primary: 220 100% 65%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 30% 18%;
+    --sidebar-accent-foreground: 210 40% 95%;
+    --sidebar-border: 220 30% 18%;
+    --sidebar-ring: 220 100% 65%;
+  }
+}
+
+@layer base {
+  html {
+    scrollbar-gutter: stable;
+    overflow-y: scroll;
+    /* Ensure consistent width calculation */
+    width: 100%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+    overflow-y: scroll;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    /* Prevent layout shift by always reserving space for scrollbar */
+    scrollbar-gutter: stable;
+    /* Ensure body doesn't shift when scrollbar appears/disappears */
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  
+  #root {
+    width: 100%;
+    min-height: 100vh;
+    /* Prevent layout shift */
+    scrollbar-gutter: stable;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', sans-serif;
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer utilities {
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-primary);
+  }
+  
+  .gradient-bg {
+    background-image: var(--gradient-primary);
+  }
+  
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-xl border border-border/50;
+    box-shadow: var(--shadow-md);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .glow-effect {
+    box-shadow: var(--shadow-glow);
+  }
+  
+  .glow-effect-purple {
+    box-shadow: var(--shadow-glow-purple);
+  }
+  
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+  
+  .animate-scan {
+    animation: scan 2s ease-in-out infinite;
+  }
+  
+  .animate-slide-up {
+    animation: slide-up 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  
+  .animate-fade-in {
+    animation: fade-in 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  
+  .animate-slide-in-left {
+    animation: slide-in-left 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  
+  .animate-slide-in-right {
+    animation: slide-in-right 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  
+  .animate-scale-in {
+    animation: scale-in 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  
+  .animate-shimmer {
+    animation: shimmer 2s linear infinite;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.1),
+      transparent
+    );
+    background-size: 200% 100%;
+  }
+  
+  .smooth-transition {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .hover-lift {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
+                box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+  
+  .hover-glow {
+    transition: box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .hover-glow:hover {
+    box-shadow: var(--shadow-glow);
+  }
+  
+  .fade-in-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  
+  .fade-in-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { 
+    box-shadow: 0 0 20px hsl(220 100% 61% / 0.3);
+  }
+  50% { 
+    box-shadow: 0 0 40px hsl(220 100% 61% / 0.5);
+  }
+}
+
+@keyframes scan {
+  0% { 
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% { 
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+@keyframes gradient-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Prevent layout shift from scrollbar - ensure space is always reserved */
+html {
+  scrollbar-gutter: stable;
+  overflow-y: scroll;
+}
+
+/* Additional fix for layout stability */
+body {
+  overflow-y: scroll !important;
+  scrollbar-gutter: stable;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-muted/50 rounded-full;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-muted-foreground/30 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-muted-foreground/50;
+}

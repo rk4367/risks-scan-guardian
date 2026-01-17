@@ -1,0 +1,7 @@
+project_id = "gxxgibwobdmlylnhxhpd"
+
+[functions.scan-website]
+verify_jwt = false
+
+[functions.privacy-assistant]
+verify_jwt = false
